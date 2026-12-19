@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>畅聊 - 主界面</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --bg-overlay-1: rgba(10, 10, 16, 0.55);
@@ -34,6 +30,11 @@
       --toggle-bg: rgba(255, 255, 255, 0.08);
       --toggle-border: rgba(255, 255, 255, 0.12);
       --toggle-icon: #ffffff;
+      --music-panel-bg: rgba(12, 12, 16, 0.92);
+      --music-panel-border: rgba(255, 255, 255, 0.06);
+      --music-panel-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --music-now: rgba(255, 255, 255, 0.55);
+      --music-now-playing: #ffffff;
     }
 
     body.light {
@@ -59,6 +60,11 @@
       --toggle-bg: rgba(0, 0, 0, 0.06);
       --toggle-border: rgba(0, 0, 0, 0.1);
       --toggle-icon: #1f2937;
+      --music-panel-bg: rgba(255, 255, 255, 0.92);
+      --music-panel-border: rgba(0, 0, 0, 0.06);
+      --music-panel-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      --music-now: #6b7280;
+      --music-now-playing: #1f2937;
     }
 
     body {
@@ -111,167 +117,93 @@
       flex-shrink: 0;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, #667eea, #764ba2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      white-space: nowrap;
-    }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
-      flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); flex-shrink: 0;
     }
 
-    .status-text {
-      font-size: 12px;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
+    .status-text { font-size: 12px; color: var(--text-sub); white-space: nowrap; }
     .topbar-spacer { flex: 1; }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       border: 1px solid var(--toggle-border);
-      background: var(--toggle-bg);
-      color: var(--toggle-icon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-        background 0.2s ease;
-      flex-shrink: 0;
+      background: var(--toggle-bg); color: var(--toggle-icon);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
 
     .icon-btn:hover { transform: scale(1.08); }
     .icon-btn:active { transform: scale(0.92); }
 
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
     }
 
     .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, #667eea, #764ba2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #fff;
+      flex-shrink: 0; cursor: pointer;
     }
 
-    .main {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-    }
+    .main { flex: 1; display: flex; min-height: 0; }
 
     .sidebar {
-      width: 300px;
-      flex-shrink: 0;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
+      width: 300px; flex-shrink: 0; border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; min-height: 0;
     }
 
-    .sidebar-search {
-      padding: 12px 12px 8px;
-      flex-shrink: 0;
-    }
+    .sidebar-search { padding: 12px 12px 8px; flex-shrink: 0; }
 
     .search-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 10px;
+      background: var(--input-bg); border: 1px solid var(--input-border);
     }
 
     .search-box svg {
-      width: 15px;
-      height: 15px;
-      stroke: var(--text-sub);
-      stroke-width: 1.8;
-      fill: none;
-      flex-shrink: 0;
+      width: 15px; height: 15px; stroke: var(--text-sub);
+      stroke-width: 1.8; fill: none; flex-shrink: 0;
     }
 
     .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 13px;
-      min-width: 0;
+      flex: 1; border: none; outline: none; background: transparent;
+      color: var(--text-main); font-size: 13px; min-width: 0;
     }
 
     .search-box input::placeholder { color: var(--text-muted); }
 
-    .conversation-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 4px 8px 10px;
-    }
+    .conversation-list { flex: 1; overflow-y: auto; padding: 4px 8px 10px; }
 
     .conversation-list::-webkit-scrollbar,
-    .messages::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar,
+    .music-results::-webkit-scrollbar { width: 6px; }
 
     .conversation-list::-webkit-scrollbar-thumb,
-    .messages::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 3px;
+    .messages::-webkit-scrollbar-thumb,
+    .music-results::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.35); border-radius: 3px;
     }
 
     .conversation-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px; border-radius: 12px; cursor: pointer;
       transition: background 0.15s ease, transform 0.15s ease;
       margin-bottom: 2px;
     }
@@ -280,99 +212,55 @@
     .conversation-item.active { background: var(--active); }
 
     .conv-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      position: relative;
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: #fff;
+      flex-shrink: 0; position: relative;
     }
 
     .conv-avatar .online-dot {
-      position: absolute;
-      right: -1px;
-      bottom: -1px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #34d399;
-      border: 2px solid var(--panel-bg);
+      position: absolute; right: -1px; bottom: -1px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #34d399; border: 2px solid var(--panel-bg);
     }
 
     .conv-info { flex: 1; min-width: 0; }
 
     .conv-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 3px;
     }
 
     .conv-name {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 14px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .conv-time {
-      font-size: 11px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
+    .conv-time { font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
 
     .conv-preview {
-      font-size: 12px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 12px; color: var(--text-sub);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .unread-badge {
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 9px;
-      background: #667eea;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 9px; background: #667eea; color: #fff;
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
 
-    .chat {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
-    }
+    .chat { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
     .chat-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--line);
       flex-shrink: 0;
     }
 
     .chat-header .conv-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      font-size: 14px;
+      width: 38px; height: 38px; border-radius: 11px; font-size: 14px;
     }
 
     .chat-title { font-size: 15px; font-weight: 600; }
@@ -380,21 +268,13 @@
     .chat-header-actions { margin-left: auto; display: flex; gap: 8px; }
 
     .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-height: 0;
+      flex: 1; overflow-y: auto; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px; min-height: 0;
     }
 
     .msg-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      max-width: 78%;
-      animation: msgIn 0.25s ease;
+      display: flex; align-items: flex-end; gap: 8px;
+      max-width: 78%; animation: msgIn 0.25s ease;
     }
 
     @keyframes msgIn {
@@ -406,84 +286,53 @@
     .msg-row.other { align-self: flex-start; }
 
     .msg-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0;
     }
 
     .msg-bubble {
-      padding: 10px 14px;
-      border-radius: 16px;
-      font-size: 14px;
-      line-height: 1.55;
-      word-break: break-word;
-      white-space: pre-wrap;
+      padding: 10px 14px; border-radius: 16px; font-size: 14px;
+      line-height: 1.55; word-break: break-word; white-space: pre-wrap;
     }
 
     .msg-row.me .msg-bubble {
-      background: var(--bubble-me);
-      color: var(--bubble-text-me);
+      background: var(--bubble-me); color: var(--bubble-text-me);
       border-bottom-right-radius: 5px;
     }
 
     .msg-row.other .msg-bubble {
-      background: var(--bubble-other);
-      color: var(--bubble-text-other);
+      background: var(--bubble-other); color: var(--bubble-text-other);
       border-bottom-left-radius: 5px;
     }
 
     .msg-time {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      text-align: right;
+      font-size: 10px; color: var(--text-muted);
+      margin-top: 4px; text-align: right;
     }
 
     .msg-row.other .msg-time { text-align: left; }
 
     .typing {
-      display: none;
-      align-self: flex-start;
-      padding: 8px 14px;
-      border-radius: 16px;
-      background: var(--bubble-other);
-      color: var(--text-sub);
-      font-size: 13px;
+      display: none; align-self: flex-start; padding: 8px 14px;
+      border-radius: 16px; background: var(--bubble-other);
+      color: var(--text-sub); font-size: 13px;
     }
 
     .typing.show { display: block; }
 
     .composer {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--line);
-      flex-shrink: 0;
+      display: flex; align-items: flex-end; gap: 10px;
+      padding: 12px 16px; border-top: 1px solid var(--line); flex-shrink: 0;
     }
 
     .composer textarea {
-      flex: 1;
-      resize: none;
-      min-height: 42px;
-      max-height: 120px;
-      padding: 11px 14px;
-      border-radius: 12px;
+      flex: 1; resize: none; min-height: 42px; max-height: 120px;
+      padding: 11px 14px; border-radius: 12px;
       border: 1.5px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      line-height: 1.5;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--input-bg); color: var(--text-main);
+      font-family: inherit; font-size: 14px; line-height: 1.5;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .composer textarea::placeholder { color: var(--text-muted); }
@@ -494,17 +343,10 @@
     }
 
     .send-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: none;
-      background: var(--btn-bg);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 12px; border: none;
+      background: var(--btn-bg); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
         box-shadow 0.2s ease, opacity 0.2s ease;
       box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
@@ -519,36 +361,23 @@
     .send-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     .send-btn svg {
-      width: 19px;
-      height: 19px;
-      stroke: #fff;
-      stroke-width: 1.8;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 19px; height: 19px; stroke: #fff; stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
     }
 
     .modal-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px); display: none;
+      align-items: center; justify-content: center;
+      z-index: 100; padding: 20px;
     }
 
     .modal-mask.show { display: flex; }
 
     .modal {
-      width: min(92vw, 380px);
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 18px;
-      box-shadow: var(--panel-shadow);
-      padding: 22px;
+      width: min(92vw, 380px); background: var(--panel-bg);
+      border: 1px solid var(--panel-border); border-radius: 18px;
+      box-shadow: var(--panel-shadow); padding: 22px;
       animation: modalIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -561,21 +390,14 @@
     .modal-field { margin-bottom: 14px; }
 
     .modal-field label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
+      display: block; font-size: 12px; color: var(--text-sub); margin-bottom: 6px;
     }
 
     .modal-field input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
+      width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1.5px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
+      background: var(--input-bg); color: var(--text-main);
+      font-size: 14px; outline: none;
     }
 
     .modal-field input:focus {
@@ -584,69 +406,262 @@
     }
 
     .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 18px;
+      display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;
     }
 
     .modal-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 9px 16px; border-radius: 10px;
       border: 1px solid var(--toggle-border);
-      background: var(--toggle-bg);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--toggle-bg); color: var(--text-main);
+      font-size: 13px; font-weight: 600; cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .modal-btn:hover { transform: translateY(-1px); }
     .modal-btn.primary {
-      background: var(--btn-bg);
-      border-color: transparent;
-      color: #fff;
+      background: var(--btn-bg); border-color: transparent; color: #fff;
     }
 
     .mobile-back {
-      display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      display: none; width: 34px; height: 34px; border-radius: 10px;
       border: 1px solid var(--toggle-border);
-      background: var(--toggle-bg);
-      color: var(--toggle-icon);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--toggle-bg); color: var(--toggle-icon);
+      align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
     }
 
     .mobile-back svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ===== 音乐面板 ===== */
+    .music-player {
+      position: absolute;
+      right: 18px;
+      bottom: 78px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .music-panel {
+      width: 320px;
+      max-height: 420px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--music-panel-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--music-panel-border);
+      box-shadow: var(--music-panel-shadow);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .music-panel.hidden { display: none; }
+
+    .music-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .music-panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-main);
+    }
+
+    .music-search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      min-width: 0;
+    }
+
+    .music-search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      min-width: 0;
+    }
+
+    .music-search-box input::placeholder { color: var(--text-muted); }
+
+    .music-search-btn {
+      width: 28px; height: 28px; border-radius: 7px;
+      border: none;
+      background: var(--btn-bg);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .music-search-btn:hover { transform: scale(1.08); }
+    .music-search-btn:active { transform: scale(0.92); }
+
+    .music-search-btn svg {
+      width: 14px; height: 14px;
+      stroke: #fff; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .music-results {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 8px;
+      min-height: 0;
+    }
+
+    .music-result-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .music-result-item:hover { background: var(--hover); }
+    .music-result-item.playing { background: var(--active); }
+
+    .music-result-info { flex: 1; min-width: 0; }
+
+    .music-result-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-result-artist {
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .music-result-play {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: none;
+      background: var(--toggle-bg);
+      color: var(--toggle-icon);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .music-result-play:hover { transform: scale(1.12); }
+
+    .music-result-play svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .music-empty {
+      padding: 24px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .music-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .music-now {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--music-now);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-now.playing { color: var(--music-now-playing); }
+
+    .music-ctrl-btn {
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-icon);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .music-ctrl-btn:hover { transform: scale(1.08); }
+    .music-ctrl-btn:active { transform: scale(0.92); }
+
+    .music-ctrl-btn svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .music-toggle {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg); color: var(--toggle-icon);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .music-toggle:hover { transform: scale(1.08); }
+    .music-toggle:active { transform: scale(0.92); }
+
+    .music-toggle svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
     }
 
     @media (max-width: 820px) {
       body { padding: 0; }
-      .app {
-        width: 100vw;
-        height: 100vh;
-        border-radius: 0;
-        border: none;
-      }
+      .app { width: 100vw; height: 100vh; border-radius: 0; border: none; }
       .sidebar { width: 100%; border-right: none; }
       .chat { display: none; }
       .app.chat-open .sidebar { display: none; }
       .app.chat-open .chat { display: flex; }
       .mobile-back { display: flex; }
       .msg-row { max-width: 88%; }
+      .music-player { right: 12px; bottom: 72px; }
+      .music-panel { width: 290px; max-height: 360px; }
     }
   </style>
 </head>
@@ -736,7 +751,53 @@
         </div>
       </section>
     </div>
+
+    <!-- 音乐播放器 -->
+    <div class="music-player" id="musicPlayer">
+      <div class="music-panel hidden" id="musicPanel">
+        <div class="music-panel-header">
+          <div class="music-panel-title">🎵 音乐</div>
+          <div class="music-search-box">
+            <input type="text" id="musicSearchInput" placeholder="搜索歌曲..." />
+          </div>
+          <button class="music-search-btn" id="musicSearchBtn" title="搜索">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-results" id="musicResults">
+          <div class="music-empty">输入歌名或歌手，点击搜索</div>
+        </div>
+
+        <div class="music-player-bar">
+          <div class="music-now" id="musicNow">未播放</div>
+          <button class="music-ctrl-btn" id="musicPlayPause" title="播放/暂停">
+            <svg viewBox="0 0 24 24" id="musicPlayIcon">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button class="music-ctrl-btn" id="musicStop" title="停止">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="6" width="12" height="12"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="music-toggle" id="musicToggle" title="音乐">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <audio id="audioPlayer" preload="none"></audio>
 
   <div class="modal-mask" id="newChatModal">
     <div class="modal">
@@ -792,6 +853,17 @@
     const clearChatBtn = document.getElementById("clearChatBtn");
     const mobileBack = document.getElementById("mobileBack");
 
+    const musicPanel = document.getElementById("musicPanel");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicSearchInput = document.getElementById("musicSearchInput");
+    const musicSearchBtn = document.getElementById("musicSearchBtn");
+    const musicResults = document.getElementById("musicResults");
+    const musicNow = document.getElementById("musicNow");
+    const musicPlayPause = document.getElementById("musicPlayPause");
+    const musicPlayIcon = document.getElementById("musicPlayIcon");
+    const musicStop = document.getElementById("musicStop");
+    const audioPlayer = document.getElementById("audioPlayer");
+
     const colors = [
       "linear-gradient(135deg,#667eea,#764ba2)",
       "linear-gradient(135deg,#f59e0b,#f97316)",
@@ -831,7 +903,6 @@
       ];
     }
 
-    // 兼容旧数据：没有 AI 会话时补一个
     if (!conversations.some(c => c.id === "ai")) {
       conversations.unshift({
         id: "ai",
@@ -870,31 +941,19 @@
 
     function generateAIReply(text) {
       const t = text.toLowerCase();
-
-      if (/你好|hi|hello|嗨/.test(t)) {
-        return "你好呀！我是畅聊 AI，今天想聊点什么？";
-      }
-      if (/名字|你是谁/.test(t)) {
-        return "我是畅聊 AI，一个简单的前端演示助手。";
-      }
-      if (/天气/.test(t)) {
-        return "我暂时没有联网能力，不过你可以看看窗外，或者告诉我你那边天气怎么样。";
-      }
+      if (/你好|hi|hello|嗨/.test(t)) return "你好呀！我是畅聊 AI，今天想聊点什么？";
+      if (/名字|你是谁/.test(t)) return "我是畅聊 AI，一个简单的前端演示助手。";
+      if (/天气/.test(t)) return "我暂时没有联网能力，不过你可以看看窗外。";
       if (/时间|几点/.test(t)) {
         const d = new Date();
         return "现在是 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + "。";
       }
-      if (/谢谢|感谢/.test(t)) {
-        return "不客气，随时找我。";
-      }
-      if (/再见|拜拜/.test(t)) {
-        return "再见，祝你今天顺利！";
-      }
+      if (/谢谢|感谢/.test(t)) return "不客气，随时找我。";
+      if (/再见|拜拜/.test(t)) return "再见，祝你今天顺利！";
       if (/笑话/.test(t)) {
         const jokes = [
           "为什么程序员总是分不清万圣节和圣诞节？因为 Oct 31 == Dec 25。",
-          "一个 SQL 查询走进酒吧，看到两张桌子，问：我可以 JOIN 你们吗？",
-          "程序员的浪漫：我把你的名字写进了全局变量，永远不会被回收。"
+          "一个 SQL 查询走进酒吧，看到两张桌子，问：我可以 JOIN 你们吗？"
         ];
         return jokes[Math.floor(Math.random() * jokes.length)];
       }
@@ -902,31 +961,20 @@
         const foods = ["火锅", "麻辣烫", "盖浇饭", "面条", "汉堡", "寿司"];
         return "要不试试" + foods[Math.floor(Math.random() * foods.length)] + "？";
       }
-
-      const fallback = [
-        "嗯嗯，我在听。",
-        "这个想法挺有意思的，能展开说说吗？",
-        "我明白了，你继续说。",
-        "收到～",
-        "有点道理。"
-      ];
+      const fallback = ["嗯嗯，我在听。", "这个想法挺有意思的，能展开说说吗？", "收到～", "有点道理。"];
       return fallback[Math.floor(Math.random() * fallback.length)];
     }
 
     function renderConversations() {
       const keyword = searchInput.value.trim().toLowerCase();
       conversationListEl.innerHTML = "";
-
       conversations
         .filter(c => c.name.toLowerCase().includes(keyword))
         .forEach(c => {
           const item = document.createElement("div");
           item.className = "conversation-item" + (c.id === activeId ? " active" : "");
-          item.dataset.id = c.id;
-
           const last = c.messages[c.messages.length - 1];
           const preview = last ? last.text : "暂无消息";
-
           item.innerHTML = `
             <div class="conv-avatar" style="background:${c.color}">
               ${getInitial(c.name)}
@@ -941,7 +989,6 @@
             </div>
             ${c.unread ? `<div class="unread-badge">${c.unread}</div>` : ""}
           `;
-
           item.addEventListener("click", () => openConversation(c.id));
           conversationListEl.appendChild(item);
         });
@@ -951,19 +998,15 @@
       activeId = id;
       const conv = conversations.find(c => c.id === id);
       if (!conv) return;
-
       conv.unread = 0;
       saveConversations();
-
       chatAvatarEl.textContent = getInitial(conv.name);
       chatAvatarEl.style.background = conv.color;
       chatTitleEl.textContent = conv.name;
       chatSubtitleEl.textContent = conv.isAI ? "AI 助手 · 在线" : (conv.online ? "在线" : "离线");
-
       renderMessages();
       renderConversations();
       app.classList.add("chat-open");
-
       setTimeout(() => {
         messagesEl.scrollTop = messagesEl.scrollHeight;
         messageInput.focus();
@@ -974,76 +1017,55 @@
       const conv = conversations.find(c => c.id === activeId);
       messagesEl.innerHTML = "";
       if (!conv) return;
-
       conv.messages.forEach(m => {
         const row = document.createElement("div");
         row.className = "msg-row " + (m.from === "me" ? "me" : "other");
-
         const avatar = document.createElement("div");
         avatar.className = "msg-avatar";
         avatar.style.background = m.from === "me" ? colors[0] : conv.color;
         avatar.textContent = getInitial(m.from === "me" ? myName : conv.name);
-
         const content = document.createElement("div");
         content.innerHTML = `
           <div class="msg-bubble">${escapeHtml(m.text)}</div>
           <div class="msg-time">${escapeHtml(m.time)}</div>
         `;
-
         row.appendChild(avatar);
         row.appendChild(content);
         messagesEl.appendChild(row);
       });
-
       const typing = document.createElement("div");
       typing.className = "typing";
       typing.id = "typingIndicator";
       typing.textContent = conv.name + " 正在输入...";
       messagesEl.appendChild(typing);
-
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     function sendMessage() {
       const text = messageInput.value.trim();
       if (!text || !activeId) return;
-
       const conv = conversations.find(c => c.id === activeId);
       if (!conv) return;
-
       conv.messages.push({ from: "me", text: text, time: nowTime() });
       messageInput.value = "";
       messageInput.style.height = "auto";
-
       saveConversations();
       renderMessages();
       renderConversations();
-
       const typing = document.getElementById("typingIndicator");
       if (typing) {
         setTimeout(() => typing.classList.add("show"), 300);
         messagesEl.scrollTop = messagesEl.scrollHeight;
       }
-
       setTimeout(() => {
         if (typing) typing.classList.remove("show");
-
         let reply;
         if (conv.isAI) {
           reply = generateAIReply(text);
         } else {
-          const replies = [
-            "收到～",
-            "好的，没问题。",
-            "哈哈哈，确实。",
-            "稍等一下，我看看。",
-            "这个想法不错！",
-            "我也这么觉得。",
-            "回头细聊。"
-          ];
+          const replies = ["收到～", "好的，没问题。", "哈哈哈，确实。", "稍等一下，我看看。", "这个想法不错！"];
           reply = replies[Math.floor(Math.random() * replies.length)];
         }
-
         conv.messages.push({ from: "other", text: reply, time: nowTime() });
         if (activeId !== conv.id) conv.unread++;
         saveConversations();
@@ -1053,36 +1075,27 @@
     }
 
     sendBtn.addEventListener("click", sendMessage);
-
     messageInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-      }
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     });
-
     messageInput.addEventListener("input", function () {
       messageInput.style.height = "auto";
       messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + "px";
     });
-
     searchInput.addEventListener("input", renderConversations);
 
     function applyTheme(theme) {
       if (theme === "light") {
         document.body.classList.add("light");
-        themeIcon.innerHTML =
-          '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
       } else {
         document.body.classList.remove("light");
-        themeIcon.innerHTML =
-          '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
       }
     }
 
     const savedTheme = localStorage.getItem("changliao_theme") || "dark";
     applyTheme(savedTheme);
-
     themeToggle.addEventListener("click", function () {
       const isLight = document.body.classList.contains("light");
       const next = isLight ? "dark" : "light";
@@ -1095,48 +1108,28 @@
       newChatModal.classList.add("show");
       setTimeout(() => newChatName.focus(), 50);
     });
-
-    cancelNewChat.addEventListener("click", function () {
-      newChatModal.classList.remove("show");
-    });
-
+    cancelNewChat.addEventListener("click", () => newChatModal.classList.remove("show"));
     confirmNewChat.addEventListener("click", function () {
       const name = newChatName.value.trim();
-      if (!name) {
-        newChatName.focus();
-        return;
-      }
-
+      if (!name) { newChatName.focus(); return; }
       const id = "c" + Date.now();
-      const conv = {
-        id: id,
-        name: name,
-        color: colors[conversations.length % colors.length],
-        online: true,
-        unread: 0,
-        messages: []
-      };
-      conversations.unshift(conv);
+      conversations.unshift({
+        id, name, color: colors[conversations.length % colors.length],
+        online: true, unread: 0, messages: []
+      });
       saveConversations();
       newChatModal.classList.remove("show");
       renderConversations();
       openConversation(id);
     });
-
-    newChatName.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") confirmNewChat.click();
-    });
+    newChatName.addEventListener("keydown", e => { if (e.key === "Enter") confirmNewChat.click(); });
 
     settingsBtn.addEventListener("click", function () {
       myNameInput.value = myName;
       settingsModal.classList.add("show");
       setTimeout(() => myNameInput.focus(), 50);
     });
-
-    cancelSettings.addEventListener("click", function () {
-      settingsModal.classList.remove("show");
-    });
-
+    cancelSettings.addEventListener("click", () => settingsModal.classList.remove("show"));
     saveSettings.addEventListener("click", function () {
       const name = myNameInput.value.trim();
       if (name) {
@@ -1158,22 +1151,152 @@
       renderConversations();
     });
 
-    mobileBack.addEventListener("click", function () {
-      app.classList.remove("chat-open");
-    });
+    mobileBack.addEventListener("click", () => app.classList.remove("chat-open"));
 
     [newChatModal, settingsModal].forEach(mask => {
-      mask.addEventListener("click", function (e) {
-        if (e.target === mask) mask.classList.remove("show");
-      });
+      mask.addEventListener("click", e => { if (e.target === mask) mask.classList.remove("show"); });
+    });
+
+    // ===== 音乐功能 =====
+    const MUSIC_API = "https://music-api.gdstudio.xyz/api.php";
+    let currentSongId = null;
+    let isPlaying = false;
+
+    let musicPanelVisible = localStorage.getItem("changliao_music_panel") === "1";
+    if (musicPanelVisible) musicPanel.classList.remove("hidden");
+
+    musicToggle.addEventListener("click", function () {
+      musicPanelVisible = !musicPanelVisible;
+      musicPanel.classList.toggle("hidden", !musicPanelVisible);
+      localStorage.setItem("changliao_music_panel", musicPanelVisible ? "1" : "0");
+    });
+
+    async function searchMusic() {
+      const keyword = musicSearchInput.value.trim();
+      if (!keyword) return;
+
+      musicResults.innerHTML = '<div class="music-empty">搜索中...</div>';
+
+      try {
+        const url = `${MUSIC_API}?types=search&source=netease&name=${encodeURIComponent(keyword)}&count=12&pages=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          musicResults.innerHTML = '<div class="music-empty">没有找到相关歌曲</div>';
+          return;
+        }
+
+        musicResults.innerHTML = "";
+        data.forEach(song => {
+          const item = document.createElement("div");
+          item.className = "music-result-item";
+          item.dataset.id = song.id;
+
+          const artistNames = Array.isArray(song.artist)
+            ? song.artist.map(a => a.name).join(" / ")
+            : (song.artist || "未知歌手");
+
+          item.innerHTML = `
+            <div class="music-result-info">
+              <div class="music-result-name">${escapeHtml(song.name || "未知歌曲")}</div>
+              <div class="music-result-artist">${escapeHtml(artistNames)}</div>
+            </div>
+            <button class="music-result-play" title="播放">
+              <svg viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </button>
+          `;
+
+          item.addEventListener("click", () => playSong(song));
+          musicResults.appendChild(item);
+        });
+      } catch (err) {
+        musicResults.innerHTML = '<div class="music-empty">搜索失败，请稍后重试</div>';
+      }
+    }
+
+    musicSearchBtn.addEventListener("click", searchMusic);
+    musicSearchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") searchMusic();
+    });
+
+    async function playSong(song) {
+      const songId = song.id;
+      currentSongId = songId;
+
+      musicNow.textContent = "加载中...";
+      musicNow.classList.remove("playing");
+
+      try {
+        const url = `${MUSIC_API}?types=url&source=netease&id=${songId}&br=320`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.url) {
+          musicNow.textContent = "该歌曲暂无版权或无法播放";
+          return;
+        }
+
+        audioPlayer.src = data.url;
+        audioPlayer.play();
+        isPlaying = true;
+
+        const artistNames = Array.isArray(song.artist)
+          ? song.artist.map(a => a.name).join(" / ")
+          : (song.artist || "未知歌手");
+        musicNow.textContent = song.name + " - " + artistNames;
+        musicNow.classList.add("playing");
+
+        document.querySelectorAll(".music-result-item").forEach(el => {
+          el.classList.toggle("playing", el.dataset.id === String(songId));
+        });
+
+        updatePlayIcon();
+      } catch (err) {
+        musicNow.textContent = "播放失败";
+      }
+    }
+
+    function updatePlayIcon() {
+      if (isPlaying) {
+        musicPlayIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      } else {
+        musicPlayIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      }
+    }
+
+    musicPlayPause.addEventListener("click", function () {
+      if (!audioPlayer.src) return;
+      if (audioPlayer.paused) {
+        audioPlayer.play();
+        isPlaying = true;
+      } else {
+        audioPlayer.pause();
+        isPlaying = false;
+      }
+      updatePlayIcon();
+    });
+
+    musicStop.addEventListener("click", function () {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      isPlaying = false;
+      musicNow.textContent = "未播放";
+      musicNow.classList.remove("playing");
+      document.querySelectorAll(".music-result-item").forEach(el => el.classList.remove("playing"));
+      updatePlayIcon();
+    });
+
+    audioPlayer.addEventListener("ended", function () {
+      isPlaying = false;
+      updatePlayIcon();
     });
 
     myAvatar.textContent = getInitial(myName);
     renderConversations();
-
-    if (conversations.length) {
-      openConversation(conversations[0].id);
-    }
+    if (conversations.length) openConversation(conversations[0].id);
   </script>
 </body>
 </html>
