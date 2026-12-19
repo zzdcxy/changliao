@@ -192,12 +192,10 @@
     .conversation-list { flex: 1; overflow-y: auto; padding: 4px 8px 10px; }
 
     .conversation-list::-webkit-scrollbar,
-    .messages::-webkit-scrollbar,
-    .music-results::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar { width: 6px; }
 
     .conversation-list::-webkit-scrollbar-thumb,
-    .messages::-webkit-scrollbar-thumb,
-    .music-results::-webkit-scrollbar-thumb {
+    .messages::-webkit-scrollbar-thumb {
       background: rgba(128, 128, 128, 0.35); border-radius: 3px;
     }
 
@@ -435,7 +433,7 @@
       fill: none; stroke-linecap: round; stroke-linejoin: round;
     }
 
-    /* ===== 音乐面板 ===== */
+    /* ===== 音乐外链播放器 ===== */
     .music-player {
       position: absolute;
       right: 18px;
@@ -448,10 +446,7 @@
     }
 
     .music-panel {
-      width: 320px;
-      max-height: 420px;
-      display: flex;
-      flex-direction: column;
+      width: 330px;
       border-radius: 16px;
       overflow: hidden;
       background: var(--music-panel-bg);
@@ -467,169 +462,35 @@
     .music-panel-header {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 14px;
+      justify-content: space-between;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
-    .music-panel-title {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      color: var(--text-main);
-    }
-
-    .music-search-box {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      min-width: 0;
-    }
-
-    .music-search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 12px;
-      min-width: 0;
-    }
-
-    .music-search-box input::placeholder { color: var(--text-muted); }
-
-    .music-search-btn {
-      width: 28px; height: 28px; border-radius: 7px;
-      border: none;
-      background: var(--btn-bg);
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .music-search-btn:hover { transform: scale(1.08); }
-    .music-search-btn:active { transform: scale(0.92); }
-
-    .music-search-btn svg {
-      width: 14px; height: 14px;
-      stroke: #fff; stroke-width: 2;
-      fill: none; stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    .music-results {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px 8px;
-      min-height: 0;
-    }
-
-    .music-result-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
-
-    .music-result-item:hover { background: var(--hover); }
-    .music-result-item.playing { background: var(--active); }
-
-    .music-result-info { flex: 1; min-width: 0; }
-
-    .music-result-name {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .music-result-artist {
+    .music-panel-header a {
+      color: var(--link);
       font-size: 11px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
+      font-weight: 400;
+      text-decoration: none;
     }
 
-    .music-result-play {
-      width: 26px; height: 26px; border-radius: 50%;
+    .music-panel-header a:hover { text-decoration: underline; }
+
+    .music-frame-wrap {
+      padding: 8px;
+      background: transparent;
+    }
+
+    .music-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 86px;
       border: none;
-      background: var(--toggle-bg);
-      color: var(--toggle-icon);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .music-result-play:hover { transform: scale(1.12); }
-
-    .music-result-play svg {
-      width: 12px; height: 12px;
-      stroke: currentColor; stroke-width: 2;
-      fill: none; stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    .music-empty {
-      padding: 24px 14px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .music-player-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
-    .music-now {
-      flex: 1;
-      min-width: 0;
-      font-size: 12px;
-      color: var(--music-now);
-      white-space: nowrap;
+      border-radius: 10px;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .music-now.playing { color: var(--music-now-playing); }
-
-    .music-ctrl-btn {
-      width: 32px; height: 32px; border-radius: 9px;
-      border: 1px solid var(--toggle-border);
-      background: var(--toggle-bg);
-      color: var(--toggle-icon);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .music-ctrl-btn:hover { transform: scale(1.08); }
-    .music-ctrl-btn:active { transform: scale(0.92); }
-
-    .music-ctrl-btn svg {
-      width: 14px; height: 14px;
-      stroke: currentColor; stroke-width: 2;
-      fill: none; stroke-linecap: round; stroke-linejoin: round;
     }
 
     .music-toggle {
@@ -661,7 +522,8 @@
       .mobile-back { display: flex; }
       .msg-row { max-width: 88%; }
       .music-player { right: 12px; bottom: 72px; }
-      .music-panel { width: 290px; max-height: 360px; }
+      .music-panel { width: 290px; }
+      .music-frame-wrap iframe { height: 66px; }
     }
   </style>
 </head>
@@ -752,38 +614,22 @@
       </section>
     </div>
 
-    <!-- 音乐播放器 -->
+    <!-- 音乐外链播放器 -->
     <div class="music-player" id="musicPlayer">
       <div class="music-panel hidden" id="musicPanel">
         <div class="music-panel-header">
-          <div class="music-panel-title">🎵 音乐</div>
-          <div class="music-search-box">
-            <input type="text" id="musicSearchInput" placeholder="搜索歌曲..." />
-          </div>
-          <button class="music-search-btn" id="musicSearchBtn" title="搜索">
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
+          <span>🎵 热歌榜</span>
+          <a href="https://music.163.com/#/discover/toplist?id=3778678" target="_blank" rel="noopener">在网易云打开</a>
         </div>
-
-        <div class="music-results" id="musicResults">
-          <div class="music-empty">输入歌名或歌手，点击搜索</div>
-        </div>
-
-        <div class="music-player-bar">
-          <div class="music-now" id="musicNow">未播放</div>
-          <button class="music-ctrl-btn" id="musicPlayPause" title="播放/暂停">
-            <svg viewBox="0 0 24 24" id="musicPlayIcon">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-          </button>
-          <button class="music-ctrl-btn" id="musicStop" title="停止">
-            <svg viewBox="0 0 24 24">
-              <rect x="6" y="6" width="12" height="12"></rect>
-            </svg>
-          </button>
+        <div class="music-frame-wrap">
+          <iframe
+            frameborder="no"
+            border="0"
+            marginwidth="0"
+            marginheight="0"
+            src="https://music.163.com/outchain/player?type=0&id=3778678&auto=1&height=66"
+            allow="autoplay">
+          </iframe>
         </div>
       </div>
 
@@ -796,8 +642,6 @@
       </button>
     </div>
   </div>
-
-  <audio id="audioPlayer" preload="none"></audio>
 
   <div class="modal-mask" id="newChatModal">
     <div class="modal">
@@ -855,14 +699,6 @@
 
     const musicPanel = document.getElementById("musicPanel");
     const musicToggle = document.getElementById("musicToggle");
-    const musicSearchInput = document.getElementById("musicSearchInput");
-    const musicSearchBtn = document.getElementById("musicSearchBtn");
-    const musicResults = document.getElementById("musicResults");
-    const musicNow = document.getElementById("musicNow");
-    const musicPlayPause = document.getElementById("musicPlayPause");
-    const musicPlayIcon = document.getElementById("musicPlayIcon");
-    const musicStop = document.getElementById("musicStop");
-    const audioPlayer = document.getElementById("audioPlayer");
 
     const colors = [
       "linear-gradient(135deg,#667eea,#764ba2)",
@@ -1157,11 +993,7 @@
       mask.addEventListener("click", e => { if (e.target === mask) mask.classList.remove("show"); });
     });
 
-    // ===== 音乐功能 =====
-    const MUSIC_API = "https://music-api.gdstudio.xyz/api.php";
-    let currentSongId = null;
-    let isPlaying = false;
-
+    // ===== 音乐面板折叠 =====
     let musicPanelVisible = localStorage.getItem("changliao_music_panel") === "1";
     if (musicPanelVisible) musicPanel.classList.remove("hidden");
 
@@ -1169,129 +1001,6 @@
       musicPanelVisible = !musicPanelVisible;
       musicPanel.classList.toggle("hidden", !musicPanelVisible);
       localStorage.setItem("changliao_music_panel", musicPanelVisible ? "1" : "0");
-    });
-
-    async function searchMusic() {
-      const keyword = musicSearchInput.value.trim();
-      if (!keyword) return;
-
-      musicResults.innerHTML = '<div class="music-empty">搜索中...</div>';
-
-      try {
-        const url = `${MUSIC_API}?types=search&source=netease&name=${encodeURIComponent(keyword)}&count=12&pages=1`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!Array.isArray(data) || data.length === 0) {
-          musicResults.innerHTML = '<div class="music-empty">没有找到相关歌曲</div>';
-          return;
-        }
-
-        musicResults.innerHTML = "";
-        data.forEach(song => {
-          const item = document.createElement("div");
-          item.className = "music-result-item";
-          item.dataset.id = song.id;
-
-          const artistNames = Array.isArray(song.artist)
-            ? song.artist.map(a => a.name).join(" / ")
-            : (song.artist || "未知歌手");
-
-          item.innerHTML = `
-            <div class="music-result-info">
-              <div class="music-result-name">${escapeHtml(song.name || "未知歌曲")}</div>
-              <div class="music-result-artist">${escapeHtml(artistNames)}</div>
-            </div>
-            <button class="music-result-play" title="播放">
-              <svg viewBox="0 0 24 24">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-            </button>
-          `;
-
-          item.addEventListener("click", () => playSong(song));
-          musicResults.appendChild(item);
-        });
-      } catch (err) {
-        musicResults.innerHTML = '<div class="music-empty">搜索失败，请稍后重试</div>';
-      }
-    }
-
-    musicSearchBtn.addEventListener("click", searchMusic);
-    musicSearchInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") searchMusic();
-    });
-
-    async function playSong(song) {
-      const songId = song.id;
-      currentSongId = songId;
-
-      musicNow.textContent = "加载中...";
-      musicNow.classList.remove("playing");
-
-      try {
-        const url = `${MUSIC_API}?types=url&source=netease&id=${songId}&br=320`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!data.url) {
-          musicNow.textContent = "该歌曲暂无版权或无法播放";
-          return;
-        }
-
-        audioPlayer.src = data.url;
-        audioPlayer.play();
-        isPlaying = true;
-
-        const artistNames = Array.isArray(song.artist)
-          ? song.artist.map(a => a.name).join(" / ")
-          : (song.artist || "未知歌手");
-        musicNow.textContent = song.name + " - " + artistNames;
-        musicNow.classList.add("playing");
-
-        document.querySelectorAll(".music-result-item").forEach(el => {
-          el.classList.toggle("playing", el.dataset.id === String(songId));
-        });
-
-        updatePlayIcon();
-      } catch (err) {
-        musicNow.textContent = "播放失败";
-      }
-    }
-
-    function updatePlayIcon() {
-      if (isPlaying) {
-        musicPlayIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
-      } else {
-        musicPlayIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-      }
-    }
-
-    musicPlayPause.addEventListener("click", function () {
-      if (!audioPlayer.src) return;
-      if (audioPlayer.paused) {
-        audioPlayer.play();
-        isPlaying = true;
-      } else {
-        audioPlayer.pause();
-        isPlaying = false;
-      }
-      updatePlayIcon();
-    });
-
-    musicStop.addEventListener("click", function () {
-      audioPlayer.pause();
-      audioPlayer.currentTime = 0;
-      isPlaying = false;
-      musicNow.textContent = "未播放";
-      musicNow.classList.remove("playing");
-      document.querySelectorAll(".music-result-item").forEach(el => el.classList.remove("playing"));
-      updatePlayIcon();
-    });
-
-    audioPlayer.addEventListener("ended", function () {
-      isPlaying = false;
-      updatePlayIcon();
     });
 
     myAvatar.textContent = getInitial(myName);
