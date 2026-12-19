@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>畅聊 - 登录</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-overlay-1: rgba(10, 10, 16, 0.55);
+      --bg-overlay-2: rgba(10, 10, 16, 0.75);
+      --card-bg: rgba(12, 12, 16, 0.85);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --text-main: #ffffff;
+      --text-sub: rgba(255, 255, 255, 0.55);
+      --text-label: rgba(255, 255, 255, 0.7);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --input-border: rgba(255, 255, 255, 0.1);
+      --input-text: #ffffff;
+      --input-placeholder: rgba(255, 255, 255, 0.35);
+      --divider: rgba(255, 255, 255, 0.1);
+      --link: #a5b4fc;
+      --btn-bg: linear-gradient(135deg, #667eea, #764ba2);
+      --btn-text: #ffffff;
+      --toggle-bg: rgba(255, 255, 255, 0.08);
+      --toggle-border: rgba(255, 255, 255, 0.12);
+      --toggle-icon: #ffffff;
+    }
+
+    body.light {
+      --bg-overlay-1: rgba(255, 255, 255, 0.55);
+      --bg-overlay-2: rgba(255, 255, 255, 0.78);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(0, 0, 0, 0.06);
+      --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+      --text-main: #1f2937;
+      --text-sub: #6b7280;
+      --text-label: #4b5563;
+      --input-bg: rgba(0, 0, 0, 0.04);
+      --input-border: rgba(0, 0, 0, 0.1);
+      --input-text: #1f2937;
+      --input-placeholder: #9ca3af;
+      --divider: rgba(0, 0, 0, 0.1);
+      --link: #4f46e5;
+      --btn-bg: linear-gradient(135deg, #667eea, #764ba2);
+      --btn-text: #ffffff;
+      --toggle-bg: rgba(0, 0, 0, 0.06);
+      --toggle-border: rgba(0, 0, 0, 0.1);
+      --toggle-icon: #1f2937;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #111;
+      background-image:
+        linear-gradient(var(--bg-overlay-1), var(--bg-overlay-2)),
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      transition: background-image 0.4s ease;
+    }
+
+    .login-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px) saturate(180%) contrast(1.3) brightness(0.85);
+      -webkit-backdrop-filter: blur(20px) saturate(180%) contrast(1.3) brightness(0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 40px 32px;
+      animation: fadeIn 0.4s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-icon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      color: var(--text-main);
+      letter-spacing: 2px;
+    }
+
+    .logo p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-label);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      background: var(--input-bg);
+      color: var(--input-text);
+    }
+
+    .form-group input::placeholder {
+      color: var(--input-placeholder);
+    }
+
+    .form-group input:focus {
+      border-color: #667eea;
+      background: var(--input-bg);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+
+    .form-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .form-options a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .form-options a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
+    }
+
+    .btn-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.45);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .message.error {
+      color: #f87171;
+    }
+
+    .message.success {
+      color: #34d399;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 18px;
+      color: var(--text-sub);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .register-link {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .register-link a {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <button class="theme-toggle" id="themeToggle" title="切换主题" aria-label="切换主题">
+      <svg viewBox="0 0 24 24" id="themeIcon">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+    </button>
+
+    <div class="logo">
+      <div class="logo-icon">💬</div>
+      <h1>畅聊</h1>
+      <p>随时随地，畅快沟通</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="account">账号 / 手机号</label>
+        <input
+          type="text"
+          id="account"
+          name="account"
+          placeholder="请输入账号或手机号"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">密码</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="请输入密码"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <div class="form-options">
+        <label>
+          <input type="checkbox" id="remember" />
+          记住我
+        </label>
+        <a href="#">忘记密码？</a>
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">登录</button>
+      <div class="message" id="message"></div>
+    </form>
+
+    <div class="divider">还没有账号</div>
+
+    <div class="register-link">
+      立即 <a href="register.html">注册畅聊</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const accountInput = document.getElementById("account");
+    const passwordInput = document.getElementById("password");
+    const rememberInput = document.getElementById("remember");
+    const loginBtn = document.getElementById("loginBtn");
+    const messageEl = document.getElementById("message");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    const savedAccount = localStorage.getItem("changliao_account");
+    if (savedAccount) {
+      accountInput.value = savedAccount;
+      rememberInput.checked = true;
+    }
+
+    function showMessage(text, type) {
+      messageEl.textContent = text;
+      messageEl.className = "message " + (type || "");
+    }
+
+    // 主题初始化
+    function applyTheme(theme) {
+      if (theme === "light") {
+        document.body.classList.add("light");
+        themeIcon.innerHTML =
+          '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        document.body.classList.remove("light");
+        themeIcon.innerHTML =
+          '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
+      }
+    }
+
+    const savedTheme = localStorage.getItem("changliao_theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+      const isLight = document.body.classList.contains("light");
+      const next = isLight ? "dark" : "light";
+      applyTheme(next);
+      localStorage.setItem("changliao_theme", next);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const account = accountInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!account) {
+        showMessage("请输入账号或手机号", "error");
+        accountInput.focus();
+        return;
+      }
+
+      if (!password) {
+        showMessage("请输入密码", "error");
+        passwordInput.focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("密码长度不能少于 6 位", "error");
+        passwordInput.focus();
+        return;
+      }
+
+      if (rememberInput.checked) {
+        localStorage.setItem("changliao_account", account);
+      } else {
+        localStorage.removeItem("changliao_account");
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "登录中...";
+      showMessage("");
+
+      setTimeout(function () {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "登录";
+        showMessage("登录成功，正在进入畅聊...", "success");
+        // window.location.href = "chat.html";
+      }, 800);
+    });
+  </script>
+</body>
+</html>
